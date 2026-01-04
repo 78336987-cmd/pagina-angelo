@@ -10,18 +10,21 @@ export default function Home() {
   const [snake, setSnake] = useState(initialSnake);
   const [food, setFood] = useState({ x: 3, y: 3 });
   const [direction, setDirection] = useState("RIGHT");
-  const [speed, setSpeed] = useState("Normal");
-  const [status, setStatus] = useState("Listo");
-  const [record, setRecord] = useState(0);
+  type Speed = "Lenta" | "Normal" | "Rápida" | "Turbo";
 
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  const speedMap = {
+  const speedMap: Record<Speed, number> = {
     Lenta: 400,
     Normal: 200,
     Rápida: 100,
     Turbo: 50,
   };
+
+  const [speed, setSpeed] = useState<Speed>("Normal");
+  const [status, setStatus] = useState("Listo");
+  const [record, setRecord] = useState(0);
+
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
 
   // Mover la serpiente
   useEffect(() => {
@@ -99,7 +102,7 @@ export default function Home() {
         <div>Velocidad: 
           <select
             value={speed}
-            onChange={(e) => setSpeed(e.target.value)}
+            onChange={(e) => setSpeed(e.target.value as Speed)}
             className="ml-2 p-1 border rounded"
           >
             {["Lenta", "Normal", "Rápida", "Turbo"].map((s) => (
